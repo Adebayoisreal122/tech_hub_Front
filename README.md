@@ -11,6 +11,8 @@ npm run dev
 It starts in **demo mode** (`NEXT_PUBLIC_DEMO_MODE=true`): no backend needed. Log in with any email and password.
 Log in as `adebayooluwaferanmi112@gmail.com` to see the admin dashboard. In demo mode, "Enrol" simulates a successful payment.
 
+Demo mode also includes sample quizzes (the answers live in `lib/demo-quizzes.json`, so turn demo mode off for production), the coupon `WELCOME10` (10% off), and sample reviews.
+
 When your Express API is ready, set `NEXT_PUBLIC_DEMO_MODE=false` and `NEXT_PUBLIC_API_URL`.
 
 ## Pages
@@ -23,7 +25,7 @@ When your Express API is ready, set `NEXT_PUBLIC_DEMO_MODE=false` and `NEXT_PUBL
 | `/verify-email`, `/forgot-password`, `/reset-password` | Email confirmation and password reset (need the API) |
 | `/dashboard` (+ courses, bonus, certificates, payments) | Student portal: records, progress, certificate, receipts |
 | `/learn/[slug]` | Lesson player: speed, resume position, notes, mark complete |
-| `/admin` (+ courses, students) | Admin only (`role: "admin"`) |
+| `/admin` (+ courses, students, quizzes, coupons, reviews) | Admin only (`role: "admin"`) |
 
 ## API your Express backend should provide
 | Method | Path | Notes |

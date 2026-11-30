@@ -6,7 +6,7 @@ import { certificateId, courseProgress } from '@/lib/progress';
 import { useApp } from '@/lib/app-context';
 
 export default function Certificates() {
-  const { user, enrolled, completed } = useApp();
+  const { user, enrolled, completed, courseComplete, quizProgress } = useApp();
   const mine = courses.filter((c) => c.type === 'main' && enrolled.includes(c.slug));
   if (!mine.length) return <p className="text-navy-500">Certificates appear here after you enrol and finish a course.</p>;
 
@@ -14,11 +14,12 @@ export default function Certificates() {
     <div className="space-y-8">
       {mine.map((c) => {
         const p = courseProgress(c, completed);
-        if (p.pct < 100) {
+        const q = quizProgress(c.slug);
+        if (!courseComplete(c)) {
           return (
             <div key={c.id} className="card flex items-center gap-4 p-6">
               <Lock className="h-8 w-8 shrink-0 text-navy-300" />
-              <div className="flex-1"><p className="font-semibold">{c.title}</p><p className="mb-2 text-sm text-navy-500">Complete all lessons to unlock your certificate ({p.pct}%).</p><ProgressBar value={p.pct} /></div>
+              <div className="flex-1"><p className="font-semibold">{c.title}</p><p className="mb-2 text-sm text-navy-500">Finish all lessons ({p.pct}%){q.total > 0 && <> and pass every module quiz ({q.passed} of {q.total} passed)</>} to unlock your certificate.</p><ProgressBar value={p.pct} /></div>
             </div>
           );
         }

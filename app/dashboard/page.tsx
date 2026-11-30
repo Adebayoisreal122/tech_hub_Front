@@ -7,10 +7,10 @@ import { courseProgress, nextLesson } from '@/lib/progress';
 import { useApp } from '@/lib/app-context';
 
 export default function Overview() {
-  const { user, enrolled, completed } = useApp();
+  const { user, enrolled, completed, courseComplete, quizProgress } = useApp();
   const mine = courses.filter((c) => c.type === 'main' && enrolled.includes(c.slug));
   const rows = mine.map((c) => ({ c, p: courseProgress(c, completed) }));
-  const certs = rows.filter((r) => r.p.pct === 100).length;
+  const certs = rows.filter((r) => courseComplete(r.c)).length;
   const avg = rows.length ? Math.round(rows.reduce((n, r) => n + r.p.pct, 0) / rows.length) : 0;
 
   if (!enrolled.includes(MAIN_SLUG)) {
@@ -55,14 +55,15 @@ export default function Overview() {
         <h2 className="border-b border-navy-100 p-5 text-lg font-bold">Academic record</h2>
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-cream-100"><tr><th className="th">Course</th><th className="th">Lessons</th><th className="th">Progress</th><th className="th">Status</th></tr></thead>
+            <thead className="bg-cream-100"><tr><th className="th">Course</th><th className="th">Lessons</th><th className="th">Progress</th><th className="th">Quizzes</th><th className="th">Status</th></tr></thead>
             <tbody className="divide-y divide-navy-50">
               {rows.map(({ c, p }) => (
                 <tr key={c.id}>
                   <td className="td font-medium">{c.title}</td>
                   <td className="td">{p.done} / {p.total}</td>
                   <td className="td w-48"><ProgressBar value={p.pct} /></td>
-                  <td className="td"><span className={`rounded-md px-2 py-1 text-xs font-semibold ${p.pct === 100 ? 'bg-green-100 text-green-700' : 'bg-brand-100 text-brand-700'}`}>{p.pct === 100 ? 'Completed' : 'In progress'}</span></td>
+                  <td className="td">{quizProgress(c.slug).total ? `${quizProgress(c.slug).passed} / ${quizProgress(c.slug).total} passed` : 'None'}</td>
+                  <td className="td"><span className={`rounded-md px-2 py-1 text-xs font-semibold ${courseComplete(c) ? 'bg-green-100 text-green-700' : 'bg-brand-100 text-brand-700'}`}>{courseComplete(c) ? 'Completed' : 'In progress'}</span></td>
                 </tr>
               ))}
             </tbody>

@@ -2,8 +2,14 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import type { Course, PaymentRecord, User } from './types';
 import { api, DEMO, DEMO_ADMIN_EMAIL, TOKEN_KEY } from './api';
+import { MAIN_SLUG } from './data';
+import { demoQuizIds } from './features';
+import { courseProgress } from './progress';
 
-type Records = { enrolled: string[]; completed: string[]; payments: PaymentRecord[] };
+type Records = {
+  enrolled: string[]; completed: string[]; payments: PaymentRecord[];
+  quizzesPassed: string[]; quizzesRequired: Record<string, string[]>; // quizzes that must be passed for each course's certificate
+};
 type State = Records & { user: User | null };
 type Ctx = State & {
   ready: boolean; isAdmin: boolean;
@@ -11,12 +17,15 @@ type Ctx = State & {
   register: (name: string, email: string, password: string) => Promise<User>;
   logout: () => void;
   refresh: () => Promise<void>;
-  enroll: (course: Course) => Promise<string>;
+  enroll: (course: Course, couponCode?: string) => Promise<string>;
+  markQuizPassed: (quizId: string) => void;
+  quizProgress: (slug: string) => { passed: number; total: number };
+  courseComplete: (course: Course) => boolean; // all lessons done and all quizzes passed
   toggleLesson: (lessonId: string) => void;
 };
 
 const KEY = 'ith_state_v1';
-const empty: State = { user: null, enrolled: [], completed: [], payments: [] };
+const empty: State = { user: null, enrolled: [], completed: [], payments: [], quizzesPassed: [], quizzesRequired: {} };
 const AppContext = createContext<Ctx | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -27,7 +36,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     (async () => {
       try {
         const raw = localStorage.getItem(KEY);
-        if (raw) setState(JSON.parse(raw));
+        if (raw) setState({ ...empty, ...JSON.parse(raw) });
         if (!DEMO && localStorage.getItem(TOKEN_KEY)) {
           const [user, records] = await Promise.all([api<User>('/auth/me'), api<Records>('/me/records')]);
           setState({ user, ...records });
@@ -70,19 +79,29 @@ export function AppProvider({ children }: { children: ReactNode }) {
       const [user, records] = await Promise.all([api<User>('/auth/me'), api<Records>('/me/records')]);
       setState({ user, ...records });
     },
-    enroll: async (course) => {
+    enroll: async (course, couponCode) => {
       if (DEMO) {
         const ref = 'DEMO-' + Date.now();
+        const amount = couponCode?.trim().toUpperCase() === 'WELCOME10' ? Math.round(course.price * 0.9) : course.price;
         setState((s) => ({
           ...s,
           enrolled: s.enrolled.includes(course.slug) ? s.enrolled : [...s.enrolled, course.slug],
-          payments: [{ id: ref, courseSlug: course.slug, amount: course.price, date: new Date().toISOString(), status: 'success', reference: ref }, ...s.payments],
+          payments: [{ id: ref, courseSlug: course.slug, amount, date: new Date().toISOString(), status: 'success', reference: ref }, ...s.payments],
         }));
         return '/dashboard/courses';
       }
       // Real mode: backend creates a Paystack transaction and returns the hosted checkout URL
-      const res = await api<{ authorization_url: string }>('/payments/initialize', { method: 'POST', body: JSON.stringify({ courseId: course.id }) });
+      const res = await api<{ authorization_url: string }>('/payments/initialize', { method: 'POST', body: JSON.stringify({ courseId: course.id, couponCode }) });
       return res.authorization_url;
+    },
+    markQuizPassed: (quizId) => setState((s) => (s.quizzesPassed.includes(quizId) ? s : { ...s, quizzesPassed: [...s.quizzesPassed, quizId] })),
+    quizProgress: (slug) => {
+      const required = DEMO ? (slug === MAIN_SLUG ? demoQuizIds : []) : state.quizzesRequired[slug] ?? [];
+      return { total: required.length, passed: required.filter((id) => state.quizzesPassed.includes(id)).length };
+    },
+    courseComplete: (course) => {
+      const required = DEMO ? (course.slug === MAIN_SLUG ? demoQuizIds : []) : state.quizzesRequired[course.slug] ?? [];
+      return courseProgress(course, state.completed).pct === 100 && required.every((id) => state.quizzesPassed.includes(id));
     },
     toggleLesson: (lessonId) => {
       setState((s) => ({

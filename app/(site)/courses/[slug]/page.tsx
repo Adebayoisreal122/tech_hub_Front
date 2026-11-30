@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import { CheckCircle2, ChevronDown, Clock, PlayCircle, Star, Users } from 'lucide-react';
 import EnrollCard from '@/components/EnrollCard';
+import Reviews from '@/components/Reviews';
 import { courses, getCourse } from '@/lib/data';
 
 export function generateStaticParams() {
@@ -70,6 +71,8 @@ export default function CourseDetail({ params }: { params: { slug: string } }) {
             <h2 className="text-2xl font-bold">About the course</h2>
             <p className="mt-3 max-w-2xl leading-relaxed text-navy-700">{course.description}</p>
           </section>
+
+          {course.type === 'main' && <Reviews slug={course.slug} />}
         </div>
 
         <aside className="lg:-mt-40"><EnrollCard course={course} /></aside>
