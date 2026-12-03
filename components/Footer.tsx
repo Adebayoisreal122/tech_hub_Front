@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="container-x flex flex-col gap-8 py-12 md:flex-row md:justify-between">
         <div className="max-w-sm">
           <Logo light />
-          <p className="mt-4 text-sm">Practical tech and creative training from Ibadan, Nigeria. Learn web development, then keep growing with bonus courses.</p>
+          <p className="mt-4 text-sm">Practical tech and creative training from Nigeria. Learn web development, then keep growing with bonus courses.</p>
         </div>
         <div className="flex gap-16 text-sm">
           <div className="space-y-2">

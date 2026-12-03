@@ -1,5 +1,6 @@
+import { Fragment } from 'react';
 import { notFound } from 'next/navigation';
-import { CheckCircle2, ChevronDown, Clock, PlayCircle, Star, Users } from 'lucide-react';
+import { CheckCircle2, ChevronDown, ClipboardCheck, Clock, PlayCircle, Star, Users } from 'lucide-react';
 import EnrollCard from '@/components/EnrollCard';
 import Reviews from '@/components/Reviews';
 import { courses, getCourse } from '@/lib/data';
@@ -41,20 +42,24 @@ export default function CourseDetail({ params }: { params: { slug: string } }) {
           {course.modules.length > 0 && (
             <section>
               <h2 className="text-2xl font-bold">Curriculum</h2>
-              <p className="mt-1 text-sm text-navy-500">{course.modules.length} modules · {lessonCount} lessons</p>
+              <p className="mt-1 text-sm text-navy-500">{course.modules.length} levels · {lessonCount} classes. Every class has notes, a video to follow and an exercise, and every level ends with a test.</p>
               <div className="mt-4 space-y-3">
                 {course.modules.map((m, i) => (
                   <details key={m.id} open={i === 0} className="card group">
                     <summary className="flex cursor-pointer list-none items-center justify-between p-4 font-semibold">
                       {m.title}<ChevronDown className="h-4 w-4 transition group-open:rotate-180" />
                     </summary>
-                    <ul className="divide-y divide-navy-50 border-t border-navy-100">
-                      {m.lessons.map((l) => (
-                        <li key={l.id} className="flex items-center justify-between px-4 py-3 text-sm">
-                          <span className="flex items-center gap-2 text-navy-700"><PlayCircle className="h-4 w-4 text-navy-300" />{l.title}{l.free && <span className="rounded bg-brand-100 px-1.5 py-0.5 text-xs font-semibold text-brand-700">Free preview</span>}</span>
-                          <span className="text-navy-400">{l.duration}</span>
-                        </li>
+                    <ul className="border-t border-navy-100">
+                      {m.lessons.map((l, k) => (
+                        <Fragment key={l.id}>
+                          {l.section && l.section !== m.lessons[k - 1]?.section && <li className="bg-cream-100 px-4 py-2 text-xs font-semibold text-navy-600">{l.section}</li>}
+                          <li className="flex items-center justify-between gap-3 border-b border-navy-50 px-4 py-3 text-sm">
+                            <span className="flex items-center gap-2 text-navy-700"><PlayCircle className="h-4 w-4 shrink-0 text-navy-300" />{l.title}{l.free && <span className="shrink-0 rounded bg-brand-100 px-1.5 py-0.5 text-xs font-semibold text-brand-700">Free preview</span>}</span>
+                            <span className="shrink-0 text-navy-400">{l.duration}</span>
+                          </li>
+                        </Fragment>
                       ))}
+                      <li className="flex items-center gap-2 bg-brand-50 px-4 py-3 text-sm font-semibold text-brand-700"><ClipboardCheck className="h-4 w-4" />End-of-level test</li>
                     </ul>
                   </details>
                 ))}

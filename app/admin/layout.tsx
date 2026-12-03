@@ -1,12 +1,14 @@
 'use client';
-import { ClipboardCheck, LayoutDashboard, LibraryBig, Star, Tag, Users } from 'lucide-react';
+import { ClipboardCheck, ClipboardList, LayoutDashboard, LibraryBig, Star, Tag, UserCheck, Users } from 'lucide-react';
 import PortalShell from '@/components/PortalShell';
 
 const items = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard },
+  { href: '/admin/approvals', label: 'Approvals', icon: UserCheck },
   { href: '/admin/courses', label: 'Courses', icon: LibraryBig },
   { href: '/admin/students', label: 'Students', icon: Users },
-  { href: '/admin/quizzes', label: 'Quizzes', icon: ClipboardCheck },
+  { href: '/admin/quizzes', label: 'Level tests', icon: ClipboardCheck },
+  { href: '/admin/submissions', label: 'Submissions', icon: ClipboardList },
   { href: '/admin/coupons', label: 'Coupons', icon: Tag },
   { href: '/admin/reviews', label: 'Reviews', icon: Star },
 ];

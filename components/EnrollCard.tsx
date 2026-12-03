@@ -21,7 +21,7 @@ export default function EnrollCard({ course }: { course: Course }) {
   const bonus = course.type === 'bonus';
   const owned = enrolled.includes(course.slug);
   const unlocked = bonus && enrolled.includes(MAIN_SLUG);
-  const canBuy = !bonus && !owned && user?.emailVerified !== false;
+  const canBuy = !bonus && !owned && !user?.needsEmailVerification && user?.status !== 'rejected';
   const price = applied ? applied.amount : course.price;
 
   const apply = async () => {
@@ -50,7 +50,8 @@ export default function EnrollCard({ course }: { course: Course }) {
 
       <div className="mt-5 space-y-3">
         {!bonus && owned && <Link href={`/learn/${course.slug}`} className="btn-primary w-full"><PlayCircle className="h-4 w-4" />Continue learning</Link>}
-        {!bonus && !owned && user?.emailVerified === false && <VerifyEmailNotice email={user.email} />}
+        {!bonus && !owned && user?.needsEmailVerification && <VerifyEmailNotice email={user.email} />}
+        {!bonus && !owned && user?.status === 'rejected' && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700">Your account was declined. Please contact us.</p>}
 
         {canBuy && user && (
           applied ? (
@@ -67,10 +68,11 @@ export default function EnrollCard({ course }: { course: Course }) {
         )}
 
         {canBuy && <button onClick={buy} disabled={busy} className="btn-primary w-full">{busy ? 'Opening checkout…' : price === 0 ? 'Enrol for free' : 'Enrol with Paystack'}</button>}
+        {canBuy && user?.status === 'pending' && <p className="text-center text-sm text-navy-500">Prefer a bank transfer? <Link href="/dashboard" className="font-semibold text-brand-600">See the account details</Link></p>}
         {bonus && unlocked && <a href={course.bonusUrl} target="_blank" rel="noreferrer" className="btn-primary w-full"><ExternalLink className="h-4 w-4" />Open bonus course</a>}
         {bonus && !unlocked && (
           <>
-            <p className="flex items-start gap-2 rounded-lg bg-cream-200 p-3 text-sm text-navy-700"><Lock className="mt-0.5 h-4 w-4 shrink-0" />Enrol in Full-Stack Web Development to unlock this link.</p>
+            <p className="flex items-start gap-2 rounded-lg bg-cream-200 p-3 text-sm text-navy-700"><Lock className="mt-0.5 h-4 w-4 shrink-0" />Enrol in the Web Development course to unlock this link.</p>
             <Link href={`/courses/${MAIN_SLUG}`} className="btn-navy w-full">View main course</Link>
           </>
         )}

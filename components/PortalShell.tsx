@@ -4,6 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, type ReactNode } from 'react';
 import { LogOut, type LucideIcon } from 'lucide-react';
 import Logo from './Logo';
+import PendingApproval from './PendingApproval';
 import VerifyEmailNotice from './VerifyEmailNotice';
 import { useApp } from '@/lib/app-context';
 
@@ -20,6 +21,9 @@ export default function PortalShell({ items, title, role, children }: { items: N
   }, [ready, allowed, user, router]);
 
   if (!ready || !allowed) return <div className="grid min-h-screen place-items-center text-navy-400">Loading your portal…</div>;
+
+  // New students see payment details and an "I have paid" form until the admin approves them.
+  if (user.role !== 'admin' && (user.status === 'pending' || user.status === 'rejected')) return <PendingApproval />;
 
   const active = (href: string) => (href === items[0].href ? path === href : path.startsWith(href));
 
@@ -45,7 +49,7 @@ export default function PortalShell({ items, title, role, children }: { items: N
           <h1 className="text-2xl font-bold text-navy-900">{title}</h1>
         </div>
         <div className="space-y-6 p-4 sm:p-8">
-          {user.emailVerified === false && <VerifyEmailNotice email={user.email} />}
+          {user.needsEmailVerification && <VerifyEmailNotice email={user.email} />}
           {children}
         </div>
       </main>

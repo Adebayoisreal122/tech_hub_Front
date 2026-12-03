@@ -4,13 +4,13 @@ import { Plus, Trash2 } from 'lucide-react';
 import { api, DEMO } from '@/lib/api';
 import { useAdminData } from '@/lib/admin';
 import { courses, mainCourse } from '@/lib/data';
-import demoQuizzes from '@/lib/demo-quizzes.json';
 import type { Course } from '@/lib/types';
 
 type AdminQuiz = { id: string; courseTitle?: string; moduleId: string; title: string; passMark: number; questions: unknown[] };
 type Draft = { text: string; options: string[]; correctIndex: number; explanation: string };
 const blank = (): Draft => ({ text: '', options: ['', '', '', ''], correctIndex: 0, explanation: '' });
-const sampleQuizzes: AdminQuiz[] = demoQuizzes.map((q) => ({ id: `demo-${q.moduleId}`, courseTitle: mainCourse.title, moduleId: q.moduleId, title: q.title, passMark: q.passMark, questions: q.questions }));
+// Sample rows for demo mode. They list the level tests without any questions or answers.
+const sampleQuizzes: AdminQuiz[] = mainCourse.modules.map((m, i) => ({ id: `demo-${m.id}`, courseTitle: mainCourse.title, moduleId: m.id, title: `Level ${i + 1} Test`, passMark: 70, questions: Array.from({ length: 10 }) }));
 
 export default function AdminQuizzes() {
   const quizzes = useAdminData<AdminQuiz>('/admin/quizzes', sampleQuizzes);

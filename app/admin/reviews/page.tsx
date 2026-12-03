@@ -5,7 +5,7 @@ import { api, DEMO } from '@/lib/api';
 import { useAdminData } from '@/lib/admin';
 
 type AdminReview = { id: string; student: string; course: string; rating: number; comment: string; date: string; reply: string | null };
-const sample: AdminReview[] = [{ id: 'd1', student: 'Amina Bello', course: 'Full-Stack Web Development', rating: 4, comment: 'Sample review for demo mode.', date: '2026-11-02', reply: null }];
+const sample: AdminReview[] = [{ id: 'd1', student: 'Amina Bello', course: 'Web Development: Beginner to Professional', rating: 4, comment: 'Sample review for demo mode.', date: '2026-11-02', reply: null }];
 
 export default function AdminReviews() {
   const { data, loading, error, reload } = useAdminData<AdminReview>('/admin/reviews', sample);

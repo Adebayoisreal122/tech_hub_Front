@@ -1,0 +1,339 @@
+{
+  "title": "Web Development: Beginner to Professional",
+  "tagline": "Learn HTML, CSS, JavaScript, Git and React step by step, then build and launch your own website.",
+  "description": "A practical 3 to 4 month programme that takes you from how the web works to building, deploying and presenting your own website. Every class has notes, a video lesson to follow and an exercise, and every level ends with a test. You finish with a portfolio project, a live website and a certificate.",
+  "duration": "3–4 months",
+  "learn": [
+    "Understand how websites and the internet work",
+    "Build structured pages and forms with HTML",
+    "Design responsive, attractive layouts with CSS, Flexbox and Grid",
+    "Add interactivity with JavaScript and the DOM",
+    "Manage your code with Git and GitHub, and put your websites live",
+    "Build React applications and a complete final project"
+  ],
+  "requirements": [
+    "A laptop or desktop computer",
+    "Internet access",
+    "No coding experience needed",
+    "About 6 hours a week for classes and practice"
+  ],
+  "modules": [
+    {
+      "id": "level-1",
+      "title": "Level 1 · Web Development Foundation",
+      "lessons": [
+        {
+          "id": "c01",
+          "title": "Introduction to Website Development: How the Web Works and Your Journey as a Web Developer",
+          "section": "Week 1 · Understanding the web",
+          "duration": "2 hrs",
+          "free": true,
+          "objectives": [
+            "Explain what a website is and how it reaches your screen",
+            "Tell frontend, backend and full-stack development apart",
+            "See the websites you will build in this course"
+          ]
+        },
+        {
+          "id": "c02",
+          "title": "Domains, Hosting and Your Development Tools",
+          "section": "Week 1 · Understanding the web",
+          "duration": "2 hrs",
+          "free": true,
+          "objectives": [
+            "Explain domain names, hosting and DNS",
+            "Tell static websites from dynamic ones",
+            "Install and test your development tools"
+          ]
+        },
+        {
+          "id": "c03",
+          "title": "HTML Document Structure, Tags and Elements",
+          "section": "Week 2 · HTML basics",
+          "duration": "2 hrs",
+          "objectives": [
+            "Write the basic structure of an HTML page",
+            "Use tags, elements and attributes correctly",
+            "Add comments to your code"
+          ]
+        },
+        {
+          "id": "c04",
+          "title": "Text, Links, Images and Lists",
+          "section": "Week 2 · HTML basics",
+          "duration": "2 hrs",
+          "objectives": [
+            "Structure text with headings and paragraphs",
+            "Add links and images with correct attributes",
+            "Create bulleted and numbered lists"
+          ]
+        },
+        {
+          "id": "c05",
+          "title": "Tables and Forms",
+          "section": "Week 3 · Forms and semantic HTML",
+          "duration": "2 hrs",
+          "objectives": [
+            "Present data in a table",
+            "Build a form with different input types",
+            "Use basic built-in form validation"
+          ]
+        },
+        {
+          "id": "c06",
+          "title": "Semantic HTML and Project 1: Personal Profile Website",
+          "section": "Week 3 · Forms and semantic HTML",
+          "duration": "3 hrs",
+          "objectives": [
+            "Use semantic elements to describe page structure",
+            "Combine everything from Weeks 2 and 3 in one site",
+            "Complete Project 1 with HTML only"
+          ]
+        },
+        {
+          "id": "c07",
+          "title": "CSS Basics: Selectors, Colours and Typography",
+          "section": "Week 4 · CSS fundamentals",
+          "duration": "2 hrs",
+          "objectives": [
+            "Add CSS to a page in the three ways",
+            "Target elements with selectors",
+            "Style colours, backgrounds and fonts"
+          ]
+        },
+        {
+          "id": "c08",
+          "title": "Width, Height, Borders, Margin and Padding",
+          "section": "Week 4 · CSS fundamentals",
+          "duration": "2 hrs",
+          "objectives": [
+            "Size elements with width, height and units",
+            "Add borders and rounded corners",
+            "Use margin and padding to control spacing"
+          ]
+        },
+        {
+          "id": "c09",
+          "title": "The Box Model, Display and Flexbox",
+          "section": "Week 5 · Layout and positioning",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain the box model",
+            "Use display values correctly",
+            "Lay out items in rows and columns with Flexbox"
+          ]
+        },
+        {
+          "id": "c10",
+          "title": "Positioning, Effects and Transitions",
+          "section": "Week 5 · Layout and positioning",
+          "duration": "2 hrs",
+          "objectives": [
+            "Place elements with position",
+            "Add shadows, rounded corners and overflow control",
+            "Create smooth hover effects"
+          ]
+        },
+        {
+          "id": "c11",
+          "title": "Responsive Design: Media Queries, Flexbox and Grid",
+          "section": "Week 6 · Responsive web design",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain responsive and mobile-first design",
+            "Write media queries",
+            "Build flexible layouts with CSS Grid"
+          ]
+        },
+        {
+          "id": "c12",
+          "title": "Project 2: Responsive Business Website",
+          "section": "Week 6 · Responsive web design",
+          "duration": "3 hrs",
+          "objectives": [
+            "Plan a website before writing code",
+            "Build a complete responsive website",
+            "Test it on several screen sizes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "level-2",
+      "title": "Level 2 · Frontend Development",
+      "lessons": [
+        {
+          "id": "c13",
+          "title": "JavaScript Basics: Variables, Data Types and Operators",
+          "section": "Week 7 · JavaScript fundamentals",
+          "duration": "2 hrs",
+          "objectives": [
+            "Add a JavaScript file to a page",
+            "Store values in variables",
+            "Use data types and operators"
+          ]
+        },
+        {
+          "id": "c14",
+          "title": "Input, Output and Type Conversion",
+          "section": "Week 7 · JavaScript fundamentals",
+          "duration": "2 hrs",
+          "objectives": [
+            "Show output with console.log and alert",
+            "Read input with prompt",
+            "Convert between text and numbers"
+          ]
+        },
+        {
+          "id": "c15",
+          "title": "Conditions and Functions",
+          "section": "Week 8 · Logic and programming",
+          "duration": "2 hrs",
+          "objectives": [
+            "Make decisions with if, else and switch",
+            "Write and call functions",
+            "Use parameters and return values"
+          ]
+        },
+        {
+          "id": "c16",
+          "title": "Arrays, Objects, Loops and Scope",
+          "section": "Week 8 · Logic and programming",
+          "duration": "2 hrs",
+          "objectives": [
+            "Store lists and records with arrays and objects",
+            "Repeat work with loops",
+            "Understand scope and break problems into steps"
+          ]
+        },
+        {
+          "id": "c17",
+          "title": "The DOM: Selecting and Changing Elements",
+          "section": "Week 9 · The DOM and interactivity",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain what the DOM is",
+            "Select elements from the page",
+            "Change text, styles and classes with JavaScript"
+          ]
+        },
+        {
+          "id": "c18",
+          "title": "Events, Forms and Local Storage",
+          "section": "Week 9 · The DOM and interactivity",
+          "duration": "2 hrs",
+          "objectives": [
+            "React to clicks and form submissions",
+            "Validate form input",
+            "Save data in the browser with localStorage"
+          ]
+        },
+        {
+          "id": "c19",
+          "title": "Project 3: Interactive Website",
+          "section": "Week 9 · The DOM and interactivity",
+          "duration": "3 hrs",
+          "objectives": [
+            "Combine HTML, CSS and JavaScript in one project",
+            "Add features one at a time and test each",
+            "Debug problems calmly"
+          ]
+        },
+        {
+          "id": "c20",
+          "title": "Git and GitHub for Beginners",
+          "section": "Week 10 · Git and GitHub",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain version control, Git and GitHub",
+            "Save and track changes with commits",
+            "Push a project to GitHub"
+          ]
+        },
+        {
+          "id": "c21",
+          "title": "Deploying Your Website",
+          "section": "Week 11 · Deployment",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain localhost, deployment and DNS",
+            "Choose a hosting platform",
+            "Publish a site and update it"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "level-3",
+      "title": "Level 3 · Modern Web Development",
+      "lessons": [
+        {
+          "id": "c22",
+          "title": "React Introduction: Vite, Components, JSX and Props",
+          "section": "Week 12 · React introduction",
+          "duration": "2 hrs",
+          "objectives": [
+            "Explain what React is and why developers use it",
+            "Create a React project with Vite",
+            "Build components with JSX and props"
+          ]
+        },
+        {
+          "id": "c23",
+          "title": "React Fundamentals: State, Events and Lists",
+          "section": "Week 13 · React fundamentals",
+          "duration": "2 hrs",
+          "objectives": [
+            "Store changing data with useState",
+            "Show different content with conditional rendering",
+            "Render lists and reuse components"
+          ]
+        },
+        {
+          "id": "c24",
+          "title": "React Router and Building Applications",
+          "section": "Week 14 · Building applications",
+          "duration": "2 hrs",
+          "objectives": [
+            "Create multiple pages with React Router",
+            "Organise pages and reusable components",
+            "Share a navbar and footer across pages"
+          ]
+        },
+        {
+          "id": "c25",
+          "title": "Fetching Data and Project 4: React Application",
+          "section": "Week 14 · Building applications",
+          "duration": "3 hrs",
+          "objectives": [
+            "Explain what an API and JSON are",
+            "Fetch data in React with useEffect",
+            "Show loading and error states"
+          ]
+        },
+        {
+          "id": "c26",
+          "title": "Final Project: Choose and Plan",
+          "section": "Final project",
+          "duration": "2 hrs",
+          "objectives": [
+            "Choose a final project",
+            "Write a clear plan with pages and sections",
+            "Set up your repository and folders"
+          ]
+        },
+        {
+          "id": "c27",
+          "title": "Final Project: Build, Deploy and Present",
+          "section": "Final project",
+          "duration": "4 hrs",
+          "objectives": [
+            "Build a complete website from start to finish",
+            "Deploy it and share the live link",
+            "Explain what you built and what you learned"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@ export default function Bonus() {
   const unlocked = enrolled.includes(MAIN_SLUG);
   return (
     <div className="space-y-6">
-      {!unlocked && <p className="rounded-xl bg-cream-200 p-4 text-sm text-navy-700">Bonus courses unlock when you enrol in <Link href={`/courses/${MAIN_SLUG}`} className="font-semibold text-brand-600">Full-Stack Web Development</Link>.</p>}
+      {!unlocked && <p className="rounded-xl bg-cream-200 p-4 text-sm text-navy-700">Bonus courses unlock when you enrol in <Link href={`/courses/${MAIN_SLUG}`} className="font-semibold text-brand-600">the Web Development course</Link>.</p>}
       <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
         {bonusCourses.map((c) => (
           <div key={c.id} className="card flex flex-col p-5">

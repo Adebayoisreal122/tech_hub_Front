@@ -1,7 +1,7 @@
 // Quizzes, reviews and coupons. Talks to the Express API, or uses small built-in samples in demo mode.
-import demoQuizzes from './demo-quizzes.json';
 import { api, DEMO } from './api';
-import { MAIN_SLUG } from './data';
+import { getCourse, mainCourse, MAIN_SLUG } from './data';
+import { loadDemo } from './demo';
 import type { Course } from './types';
 
 // ---------- Quizzes ----------
@@ -12,7 +12,7 @@ export type AttemptResult = {
   results: { isCorrect: boolean; correctIndex?: number; explanation?: string }[]; // answers only come back after passing
 };
 
-export const demoQuizIds = demoQuizzes.map((q) => `demo-${q.moduleId}`);
+export const demoQuizIds = mainCourse.modules.map((m) => `demo-${m.id}`); // one test per level
 const BEST_KEY = 'ith_demo_quiz';
 const readBest = (): Record<string, number> => {
   try { return JSON.parse(localStorage.getItem(BEST_KEY) ?? '{}'); } catch { return {}; }
@@ -20,9 +20,10 @@ const readBest = (): Record<string, number> => {
 
 export async function listQuizzes(slug: string): Promise<QuizSummary[]> {
   if (!DEMO) return api(`/quizzes?course=${encodeURIComponent(slug)}`);
-  if (slug !== MAIN_SLUG) return [];
+  const demo = await loadDemo();
+  if (!demo || slug !== MAIN_SLUG) return [];
   const best = readBest();
-  return demoQuizzes.map((q) => {
+  return demo.quizzes.map((q) => {
     const id = `demo-${q.moduleId}`;
     return { id, moduleId: q.moduleId, title: q.title, passMark: q.passMark, questionCount: q.questions.length, best: best[id] ?? null, passed: (best[id] ?? 0) >= q.passMark };
   });
@@ -30,14 +31,14 @@ export async function listQuizzes(slug: string): Promise<QuizSummary[]> {
 
 export async function getQuiz(id: string): Promise<QuizDetail> {
   if (!DEMO) return api(`/quizzes/${id}`);
-  const q = demoQuizzes.find((x) => `demo-${x.moduleId}` === id);
+  const q = (await loadDemo())?.quizzes.find((x) => `demo-${x.moduleId}` === id);
   if (!q) throw new Error('Quiz not found.');
   return { id, title: q.title, passMark: q.passMark, questions: q.questions.map(({ text, options }) => ({ text, options })) };
 }
 
 export async function submitAttempt(id: string, answers: (number | null)[]): Promise<AttemptResult> {
   if (!DEMO) return api(`/quizzes/${id}/attempts`, { method: 'POST', body: JSON.stringify({ answers }) });
-  const quiz = demoQuizzes.find((x) => `demo-${x.moduleId}` === id);
+  const quiz = (await loadDemo())?.quizzes.find((x) => `demo-${x.moduleId}` === id);
   if (!quiz) throw new Error('Quiz not found.');
   const marks = quiz.questions.map((q, i) => answers[i] === q.correctIndex);
   const correct = marks.filter(Boolean).length;
@@ -50,6 +51,16 @@ export async function submitAttempt(id: string, answers: (number | null)[]): Pro
     score, correct, total: marks.length, passed, passMark: quiz.passMark,
     results: quiz.questions.map((q, i) => ({ isCorrect: marks[i], ...(passed ? { correctIndex: q.correctIndex, explanation: q.explanation } : {}) })),
   };
+}
+
+// ---------- Class content (notes, videos, exercises) ----------
+// Real mode: the API only sends notes and exercises to enrolled students. Demo mode: sample content from a separate file.
+export async function getCourseContent(slug: string): Promise<Course | null> {
+  if (!DEMO) return api<Course>(`/courses/${slug}`);
+  const base = getCourse(slug);
+  if (!base) return null;
+  const demo = await loadDemo();
+  return demo && slug === MAIN_SLUG ? { ...base, modules: demo.content.modules as unknown as Course['modules'] } : base;
 }
 
 // ---------- Reviews ----------

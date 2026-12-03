@@ -1,4 +1,4 @@
-export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'https://tech-hub-back.onrender.com/api';
+export const API_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:5000/api';
 export const DEMO = process.env.NEXT_PUBLIC_DEMO_MODE !== 'false';
 export const TOKEN_KEY = 'ith_token';
 // Demo mode only: the real admin role must always come from your Express backend.

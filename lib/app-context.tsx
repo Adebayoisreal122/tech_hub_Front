@@ -1,6 +1,6 @@
 'use client';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { Course, PaymentRecord, User } from './types';
+import type { Course, ExerciseWork, PaymentRecord, User } from './types';
 import { api, DEMO, DEMO_ADMIN_EMAIL, TOKEN_KEY } from './api';
 import { MAIN_SLUG } from './data';
 import { demoQuizIds } from './features';
@@ -9,6 +9,7 @@ import { courseProgress } from './progress';
 type Records = {
   enrolled: string[]; completed: string[]; payments: PaymentRecord[];
   quizzesPassed: string[]; quizzesRequired: Record<string, string[]>; // quizzes that must be passed for each course's certificate
+  exercises: Record<string, ExerciseWork>;                             // ticked tasks and submissions, by class id
 };
 type State = Records & { user: User | null };
 type Ctx = State & {
@@ -19,13 +20,14 @@ type Ctx = State & {
   refresh: () => Promise<void>;
   enroll: (course: Course, couponCode?: string) => Promise<string>;
   markQuizPassed: (quizId: string) => void;
+  saveExercise: (lessonId: string, work: ExerciseWork) => Promise<void>;
   quizProgress: (slug: string) => { passed: number; total: number };
   courseComplete: (course: Course) => boolean; // all lessons done and all quizzes passed
   toggleLesson: (lessonId: string) => void;
 };
 
 const KEY = 'ith_state_v1';
-const empty: State = { user: null, enrolled: [], completed: [], payments: [], quizzesPassed: [], quizzesRequired: {} };
+const empty: State = { user: null, enrolled: [], completed: [], payments: [], quizzesPassed: [], quizzesRequired: {}, exercises: {} };
 const AppContext = createContext<Ctx | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
@@ -66,7 +68,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const demoUser = (name: string, email: string): User => ({
     id: 'demo-' + email, name, email,
-    role: email.toLowerCase() === DEMO_ADMIN_EMAIL ? 'admin' : 'student', emailVerified: true,
+    role: email.toLowerCase() === DEMO_ADMIN_EMAIL ? 'admin' : 'student', emailVerified: true, needsEmailVerification: false, status: 'approved',
   });
 
   const value = useMemo<Ctx>(() => ({
@@ -93,6 +95,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       // Real mode: backend creates a Paystack transaction and returns the hosted checkout URL
       const res = await api<{ authorization_url: string }>('/payments/initialize', { method: 'POST', body: JSON.stringify({ courseId: course.id, couponCode }) });
       return res.authorization_url;
+    },
+    saveExercise: async (lessonId, work) => {
+      setState((s) => ({ ...s, exercises: { ...s.exercises, [lessonId]: work } }));
+      if (!DEMO) await api('/progress/exercise', { method: 'PUT', body: JSON.stringify({ lessonId, ...work }) });
     },
     markQuizPassed: (quizId) => setState((s) => (s.quizzesPassed.includes(quizId) ? s : { ...s, quizzesPassed: [...s.quizzesPassed, quizId] })),
     quizProgress: (slug) => {

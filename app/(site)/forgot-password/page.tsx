@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { MailCheck } from 'lucide-react';
 import { api, DEMO } from '@/lib/api';
 
@@ -9,6 +9,8 @@ export default function ForgotPasswordPage() {
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [emailEnabled, setEmailEnabled] = useState(true);
+  useEffect(() => { if (!DEMO) api<{ emailEnabled: boolean }>('/config').then((c) => setEmailEnabled(c.emailEnabled)).catch(() => {}); }, []);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setError('');
@@ -22,7 +24,13 @@ export default function ForgotPasswordPage() {
   return (
     <div className="container-x grid min-h-[70vh] place-items-center py-12">
       <div className="card w-full max-w-md p-8">
-        {sent ? (
+        {!emailEnabled ? (
+          <div className="text-center">
+            <h1 className="text-2xl font-bold">Reset your password</h1>
+            <p className="mt-2 text-sm text-navy-500">Password reset by email is not available yet. Please contact your instructor and they will help you get back in.</p>
+            <Link href="/login" className="btn-navy mt-6">Back to log in</Link>
+          </div>
+        ) : sent ? (
           <div className="text-center">
             <MailCheck className="mx-auto h-10 w-10 text-brand-500" />
             <h1 className="mt-4 text-2xl font-bold">Check your email</h1>

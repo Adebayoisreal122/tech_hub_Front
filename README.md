@@ -11,7 +11,13 @@ npm run dev
 It starts in **demo mode** (`NEXT_PUBLIC_DEMO_MODE=true`): no backend needed. Log in with any email and password.
 Log in as `adebayooluwaferanmi112@gmail.com` to see the admin dashboard. In demo mode, "Enrol" simulates a successful payment.
 
-Demo mode also includes sample quizzes (the answers live in `lib/demo-quizzes.json`, so turn demo mode off for production), the coupon `WELCOME10` (10% off), and sample reviews.
+Demo mode also includes the full class notes and exercises, the level tests, the coupon `WELCOME10` (10% off), and sample reviews.
+
+## Course content
+The web development course has 3 levels, 27 classes and a test after each level. Each class has objectives, notes, recommended videos and an exercise.
+- The API's `src/seed-data/curriculum.json` is the single source of truth. After editing it, run `npm run seed -- --reset` in the API, then `node scripts/sync-curriculum.mjs ../isrealight-tech-hub-api/src/seed-data/curriculum.json` here.
+- `lib/catalog.json` is the **public** syllabus (titles, weeks, objectives). `lib/demo-content.json` and `lib/demo-quizzes.json` hold the paid notes, exercises and quiz answers for demo mode only. A production build with `NEXT_PUBLIC_DEMO_MODE=false` does not include them. To check: run `npm run build`, then search the `.next` folder for a sentence from a class note. It should not be found.
+- In real mode, class notes and exercises are fetched from the API and only sent to enrolled students (plus the two free preview classes).
 
 When your Express API is ready, set `NEXT_PUBLIC_DEMO_MODE=false` and `NEXT_PUBLIC_API_URL`.
 
@@ -23,9 +29,10 @@ When your Express API is ready, set `NEXT_PUBLIC_DEMO_MODE=false` and `NEXT_PUBL
 | `/login`, `/register` | Auth |
 | `/payment/verify` | Paystack callback page |
 | `/verify-email`, `/forgot-password`, `/reset-password` | Email confirmation and password reset (need the API) |
+| (student portal, while waiting) | New students see payment details and an "I have paid" form until the admin approves them at `/admin/approvals`. Needs the API; demo mode skips it |
 | `/dashboard` (+ courses, bonus, certificates, payments) | Student portal: records, progress, certificate, receipts |
-| `/learn/[slug]` | Lesson player: speed, resume position, notes, mark complete |
-| `/admin` (+ courses, students, quizzes, coupons, reviews) | Admin only (`role: "admin"`) |
+| `/learn/[slug]` | The class page: Notes, Watch and Exercise tabs, then mark the class complete. Level tests sit in the sidebar after each level |
+| `/admin` (+ approvals, courses, students, level tests, submissions, coupons, reviews) | Admin only (`role: "admin"`) |
 
 ## API your Express backend should provide
 | Method | Path | Notes |

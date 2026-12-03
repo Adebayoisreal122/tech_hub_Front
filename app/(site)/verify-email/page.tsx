@@ -42,7 +42,7 @@ function Verify() {
           <h1 className="mt-4 text-xl font-bold">We could not confirm your email</h1>
           <p className="mt-1 text-sm text-navy-500">{message}</p>
           <div className="mt-6 text-left">
-            {user && user.emailVerified === false
+            {user?.needsEmailVerification
               ? <VerifyEmailNotice email={user.email} />
               : <div className="text-center"><Link href={user ? '/dashboard' : '/login'} className="btn-navy">{user ? 'Go to my portal' : 'Log in to request a new link'}</Link></div>}
           </div>

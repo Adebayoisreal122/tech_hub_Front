@@ -1,33 +1,19 @@
 import type { Course } from './types';
+import catalog from './catalog.json'; // public syllabus only: titles, weeks, objectives. Notes and exercises load separately for enrolled students.
 
+// Stable id for the main course. It keeps its original slug so links, enrolments and payments never break,
+// even though the course is now titled "Web Development: Beginner to Professional".
 export const MAIN_SLUG = 'full-stack-web-development';
 export const formatNaira = (n: number) => '₦' + n.toLocaleString('en-NG');
-
-const L = (id: string, title: string, duration: string, free = false) => ({ id, title, duration, free });
 
 export const courses: Course[] = [
   {
     id: 'c1', slug: MAIN_SLUG, type: 'main',
-    title: 'Full-Stack Web Development',
-    tagline: 'From your first HTML page to a deployed React, Next.js and Node.js application.',
-    description: 'A complete, project-based path to becoming a job-ready web developer. You will build real applications with the same tools used by professional teams, and finish with a portfolio and a verified certificate.',
-    category: 'Web Development', level: 'Beginner', price: 75000, duration: '24 hours',
+    title: catalog.title, tagline: catalog.tagline, description: catalog.description,
+    category: 'Web Development', level: 'Beginner', price: 75000, duration: catalog.duration,
     rating: 4.9, reviews: 128, students: 640, instructor: 'Isreal Adebayo',
-    learn: [
-      'Build responsive websites with HTML, CSS and Tailwind CSS',
-      'Write modern JavaScript and TypeScript with confidence',
-      'Create fast front ends with React and Next.js',
-      'Design REST APIs with Node.js, Express and MongoDB',
-      'Add login, payments and admin dashboards to an app',
-      'Deploy your projects and present them in a portfolio',
-    ],
-    requirements: ['A laptop or desktop computer', 'Internet access', 'No coding experience needed'],
-    modules: [
-      { id: 'm1', title: 'Foundations', lessons: [L('l1', 'How the web works', '12 min', true), L('l2', 'HTML essentials', '28 min', true), L('l3', 'CSS, Flexbox and Grid', '35 min')] },
-      { id: 'm2', title: 'JavaScript and TypeScript', lessons: [L('l4', 'JavaScript fundamentals', '42 min'), L('l5', 'The DOM and async code', '38 min'), L('l6', 'TypeScript basics', '30 min')] },
-      { id: 'm3', title: 'React and Next.js', lessons: [L('l7', 'Components, props and hooks', '45 min'), L('l8', 'Next.js App Router', '40 min'), L('l9', 'Styling with Tailwind CSS', '33 min')] },
-      { id: 'm4', title: 'Backend and deployment', lessons: [L('l10', 'Node.js and Express APIs', '44 min'), L('l11', 'MongoDB and authentication', '47 min'), L('l12', 'Deploying to production', '26 min')] },
-    ],
+    learn: catalog.learn, requirements: catalog.requirements,
+    modules: catalog.modules as unknown as Course['modules'],
   },
   ...[
     ['3d-animation-blender', '3D Animation and Design with Blender', '3D & Animation', 'Model, texture and animate your first 3D scenes.'],
@@ -36,11 +22,11 @@ export const courses: Course[] = [
     ['video-editing-motion', 'Video Editing and Motion Graphics', 'Creative', 'Cut, colour and animate videos for brands and social media.'],
   ].map(([slug, title, category, tagline], i): Course => ({
     id: `b${i + 1}`, slug, title, tagline, category, type: 'bonus', level: 'Beginner', price: 0,
-    description: tagline + ' Bonus courses are included free for every Full-Stack Web Development student and open through a private link.',
+    description: tagline + ' Bonus courses are included free for every Web Development student and open through a private link.',
     duration: 'Self-paced', rating: 4.7, reviews: 40 + i * 9, students: 210 + i * 35, instructor: 'Isrealight Tech Hub',
     bonusUrl: 'https://example.com/replace-with-your-link',
     learn: ['Follow the full course through the bonus link', 'Practise with guided projects'],
-    requirements: ['Enrol in Full-Stack Web Development to unlock'], modules: [],
+    requirements: ['Enrol in the Web Development course to unlock'], modules: [],
   })),
 ];
 

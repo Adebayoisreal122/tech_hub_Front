@@ -17,7 +17,7 @@ export default function Overview() {
     return (
       <div className="card mx-auto max-w-xl p-10 text-center">
         <h2 className="text-2xl font-bold">Hello {user?.name}, you have no active course yet</h2>
-        <p className="mt-2 text-navy-500">Enrol in Full-Stack Web Development to start learning, unlock the bonus library and earn your certificate.</p>
+        <p className="mt-2 text-navy-500">Enrol in the Web Development course to start learning, unlock the bonus library and earn your certificate.</p>
         <Link href={`/courses/${MAIN_SLUG}`} className="btn-primary mt-6">View the course</Link>
       </div>
     );
@@ -25,7 +25,7 @@ export default function Overview() {
 
   const stats = [
     { label: 'Courses enrolled', value: mine.length, icon: BookOpenCheck },
-    { label: 'Lessons completed', value: completed.length, icon: PlayCircle },
+    { label: 'Classes completed', value: completed.length, icon: PlayCircle },
     { label: 'Average progress', value: `${avg}%`, icon: Gauge },
     { label: 'Certificates earned', value: certs, icon: Award },
   ];
@@ -55,7 +55,7 @@ export default function Overview() {
         <h2 className="border-b border-navy-100 p-5 text-lg font-bold">Academic record</h2>
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-cream-100"><tr><th className="th">Course</th><th className="th">Lessons</th><th className="th">Progress</th><th className="th">Quizzes</th><th className="th">Status</th></tr></thead>
+            <thead className="bg-cream-100"><tr><th className="th">Course</th><th className="th">Classes</th><th className="th">Progress</th><th className="th">Quizzes</th><th className="th">Status</th></tr></thead>
             <tbody className="divide-y divide-navy-50">
               {rows.map(({ c, p }) => (
                 <tr key={c.id}>
