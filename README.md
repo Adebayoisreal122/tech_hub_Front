@@ -13,6 +13,13 @@ Log in as `adebayooluwaferanmi112@gmail.com` to see the admin dashboard. In demo
 
 Demo mode also includes the full class notes and exercises, the level tests, the coupon `WELCOME10` (10% off), and sample reviews.
 
+## Installable app (PWA) and logo
+- Students can install the site to their phone or computer and open it full screen from the home screen. On Android and desktop Chrome a small banner offers **Install**. On iPhone the banner shows the steps (Share, then Add to Home Screen). The banner can be dismissed and stays away for 14 days.
+- The pieces: `public/manifest.webmanifest`, `public/sw.js` (service worker), `public/offline.html`, icons in `public/icons/` plus `app/icon.png` and `app/apple-icon.png`.
+- The service worker is only registered in production and needs HTTPS (any normal host such as Vercel is fine). Test locally with `npm run build && npm start`, then DevTools > Application.
+- What it does: faster repeat visits (static files are cached), a friendly offline page, and pages already opened can be reopened offline. It deliberately does **not** cache API responses, so lessons and student data are not stored for offline use. If you change the caching rules, bump `VERSION` in `sw.js`.
+- Logo: `public/logo.png` is your logo without the tagline line. To change the app icons, replace `public/icons/icon-192.png`, `icon-512.png`, `maskable-512.png` (keep the logo inside the middle 60% so phones can crop it), `app/icon.png` (512) and `app/apple-icon.png` (180).
+
 ## Course content
 The web development course has 3 levels, 27 classes and a test after each level. Each class has objectives, notes, recommended videos and an exercise.
 - The API's `src/seed-data/curriculum.json` is the single source of truth. After editing it, run `npm run seed -- --reset` in the API, then `node scripts/sync-curriculum.mjs ../isrealight-tech-hub-api/src/seed-data/curriculum.json` here.

@@ -1,5 +1,5 @@
 'use client';
-import { Award, Lock, Printer } from 'lucide-react';
+import { Lock, Printer } from 'lucide-react';
 import ProgressBar from '@/components/ProgressBar';
 import { courses } from '@/lib/data';
 import { certificateId, courseProgress } from '@/lib/progress';
@@ -27,7 +27,7 @@ export default function Certificates() {
           <div key={c.id}>
             <div className="mx-auto max-w-3xl rounded-2xl border-[6px] border-navy-800 bg-cream-50 p-3 shadow-soft print:shadow-none">
               <div className="rounded-xl border-2 border-brand-500 px-6 py-10 text-center sm:px-14">
-                <Award className="mx-auto h-12 w-12 text-brand-500" />
+                <img src="/logo.png" alt="Isrealight Technology" width={960} height={338} className="mx-auto h-14 w-auto" />
                 <p className="mt-4 text-sm text-navy-500">Isrealight Tech Hub certifies that</p>
                 <h2 className="mt-2 font-display text-4xl font-extrabold text-navy-900">{user?.name}</h2>
                 <p className="mt-4 text-navy-600">has successfully completed</p>

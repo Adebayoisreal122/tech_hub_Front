@@ -39,7 +39,7 @@ export default function PendingApproval() {
     <div className="min-h-screen bg-cream-100">
       <header className="flex items-center justify-between border-b border-navy-100 bg-cream-50 px-4 py-3 sm:px-8">
         <Logo />
-        <button onClick={() => { logout(); router.push('/'); }} className="flex items-center gap-2 text-sm text-navy-500 hover:text-brand-600"><LogOut className="h-4 w-4" />Log out</button>
+        <button onClick={() => { logout(); router.push('/login'); }} className="flex items-center gap-2 text-sm text-navy-500 hover:text-brand-600"><LogOut className="h-4 w-4" />Log out</button>
       </header>
 
       <main className="mx-auto max-w-2xl space-y-6 px-4 py-10">

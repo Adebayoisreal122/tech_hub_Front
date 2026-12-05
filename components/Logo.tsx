@@ -1,15 +1,14 @@
 import Link from 'next/link';
-import { Zap } from 'lucide-react';
 
+// The Isrealight Technology logo (public/logo.png). On dark backgrounds it sits on a cream chip so the navy outline and
+// the "TECHNOLOGY" text stay readable.
 export default function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Isrealight Tech Hub home">
-      <span className="grid h-9 w-9 place-items-center rounded-lg bg-brand-500 text-white shadow-glow">
-        <Zap className="h-5 w-5" strokeWidth={2.5} />
+    <Link href="/" className="flex items-center gap-3" aria-label="Isrealight Tech Hub home">
+      <span className={light ? 'rounded-lg bg-cream-50 px-2 py-1' : ''}>
+        <img src="/logo.png" alt="Isrealight Technology" width={960} height={338} className="h-9 w-auto" />
       </span>
-      <span className={`font-display text-lg font-bold leading-none ${light ? 'text-cream-50' : 'text-navy-900'}`}>
-        Isrealight<span className="text-brand-500"> Tech Hub</span>
-      </span>
+      <span className={`hidden border-l pl-3 font-display text-base font-bold leading-none sm:block ${light ? 'border-white/20 text-cream-50' : 'border-navy-200 text-navy-800'}`}>Tech Hub</span>
     </Link>
   );
 }
